@@ -20,6 +20,7 @@ package uk.ac.westminster.products_api;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 import java.util.List;
 
@@ -40,9 +41,10 @@ public class ProductController {
     }
 
     @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
+    // Product is abstract, so Jackson needs a concrete subclass (Product---> DigitalProduct)
 
     @DeleteMapping("/products/{id}")
     public void deleteProduct(@PathVariable Long id) {
@@ -52,5 +54,10 @@ public class ProductController {
     @GetMapping("/products/search")
     public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
+    }
+
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
     }
 }
