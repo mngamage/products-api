@@ -18,7 +18,7 @@ package uk.ac.westminster.products_api;
 
 //from tute 3
 
-import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.beans.factory.annotation.Autowired; (until tute 6)
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -27,8 +27,22 @@ import java.util.List;
 @RestController
 public class ProductController {
 
-    @Autowired
-    private ProductService productService;
+//    @Autowired
+//    private ProductService productService;
+//    until tute 5
+
+//    from tute 7
+//    @Autowired
+//    private final ProductService productService;
+@RestController
+public class ProductController {
+
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+}
 
     @GetMapping("/products")
     public List<Product> getAllProducts() {
